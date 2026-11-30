@@ -27,7 +27,7 @@ cargo new <project name>
 ## Run Project
 After creating or initializing the project, cargo will create file `src/main.rs`. 
 
-You can run the project with cargo command:
+Run the project with cargo command:
 ```bash
 cargo build
 cargo run
@@ -38,3 +38,14 @@ or manually compile the main script in `src` folder using `rustc` command and ru
 cd src
 rustc main.rs
 ./main # or .\main on Windows
+```
+
+## Generate Documentation Comments Lib
+Create code with documentation comments pattern. Example code is in `doc_comments/src/doc.rs`
+
+Run the example command for generating and test the docs lib:
+```bash
+cd docs_comments/src/
+rustc doc.rs --crate-type lib
+rustdoc --test --extern doc="libdoc.rlib" doc.rs
+```
