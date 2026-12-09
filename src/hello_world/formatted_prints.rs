@@ -1,3 +1,5 @@
+use core::str;
+
 #[path="debug.rs"]
 mod debug;
 
@@ -63,6 +65,13 @@ fn main() {
 
 
     /*Debug Test*/
+    let un_printable = debug::UnPrintable(3);
+    let reference = &un_printable;
+    println!("Now {:?} will print the Unprintable struct value!", 3*reference.0);
+
+    let printable = debug::DebugPrintable(7);
+    println!("Now {:?} will print the DebugPrintable struct value!", printable.0);
+
     // Printing with `{:?}` is similar to with `{}`.
     println!("{:?} months in a year.", 12);
     println!("{1:?} {0:?} is the {actor:?} name.",
@@ -71,11 +80,13 @@ fn main() {
              actor="actor's");
 
     // `Structure` is printable!
-    println!("Now {:?} will print!", debug::Structure(3));
+    let structure = debug::Structure(3);
+    println!("Now {:?} will print the Structure struct value!", structure.0);
 
     // The problem with `derive` is there is no control over how
     // the results look. What if I want this to just show a `7`?
-    println!("Now {:?} will print!", debug::Deep(debug::Structure(7)));
+    let deep =debug::Deep(debug::Structure(7));
+    println!("Now {:?} will print the Deep struct value!", deep.0.0);
 
     let name = "Pratss";
     let age = 26;
@@ -83,6 +94,7 @@ fn main() {
 
     // Pretty print
     println!("{:#?}", pratss);
+    println!("NAME:{:?}, AGE:{:?}", pratss.name, pratss.age);
     /* Debug Test*/
 
     /*Display Test*/
@@ -115,6 +127,13 @@ fn main() {
     /*Display Test*/
 
     /*Formatting Test*/
+    for structure in [
+        display::Structure(3),
+        display::Structure(7),
+        display::Structure(13),
+    ] {
+        println!("{}", structure);
+    }
     for city in [
         formatting::City { name: "Dublin", lat: 53.347778, lon: -6.259722 },
         formatting::City { name: "Oslo", lat: 59.95, lon: 10.75 },

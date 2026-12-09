@@ -27,3 +27,10 @@ pub struct Color {
     pub green: u8,
     pub blue: u8,
 }
+
+impl Display for Color {
+    fn fmt(&self, f: &mut Formatter) -> fmt::Result {
+        write!(f, "RGB ({}, {}, {}) 0x{:02X}{:02X}{:02X}",
+               self.red, self.green, self.blue, self.red, self.green, self.blue)
+    }
+}
