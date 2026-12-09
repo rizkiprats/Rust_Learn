@@ -1,6 +1,6 @@
 #[path="main.rs"]
 mod main_module;
 
-pub fn test(){
+pub fn data_types(){
     main_module::export_main();
 }

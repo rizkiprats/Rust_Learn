@@ -145,7 +145,7 @@ fn main(){
             }
             Ok(Selection::HelloCargo) => {
                 println!("Running Hello Cargo Test...");
-                hello_cargo::test();
+                hello_cargo::hello_cargo();
 
                 // call after selection helper
                 if !offer_after_selection() {
@@ -155,7 +155,7 @@ fn main(){
             }
             Ok(Selection::GuessingGame) => {
                 println!("Running Guessing Game...");
-                guessing_game::test();
+                guessing_game::guessing_game();
 
                 // call after selection helper
                 if !offer_after_selection() {
@@ -165,7 +165,7 @@ fn main(){
             }
             Ok(Selection::VariablesDeclaration) => {
                 println!("Running Variables Declaration Test...");
-                variables::test();
+                variables::variables();
 
                 // call after selection helper
                 if !offer_after_selection() {
@@ -175,7 +175,7 @@ fn main(){
             }
             Ok(Selection::DataTypes) => {
                 println!("Data Type Test...");
-                data_types::test();
+                data_types::data_types();
 
                 // // call after selection helper
                 // if !offer_after_selection() {
