@@ -27,15 +27,15 @@ fn main() {
 
     // You can right-justify text with a specified width. This will
     // output "    1". (Four white spaces and a "1", for a total width of 5.)
-    println!("{number:>5}", number=1);
+    println!("Number = {number}, Number:>5 = {number:>5}", number=1);
 
     // You can pad numbers with extra zeroes,
-    println!("{number:0>5}", number=1); // 00001
+    println!("Number = {number}, Number0:>5 = {number:0>5}", number=1); // 00001
     // and left-adjust by flipping the sign. This will output "10000".
-    println!("{number:0<5}", number=1); // 10000
+    println!("Number = {number}, Number0<5 = {number:0<5}", number=1); // 10000
 
     // You can use named arguments in the format specifier by appending a `$`.
-    println!("{number:0>width$}", number=1, width=5);
+    println!("Number = {number}, Width = {width}, Number0:>Width = {number:0>width$}", number=1, width=5);
 
     // Rust even checks to make sure the correct number of arguments are used.
     // println!("My name is {0}, {1} {0}", "Bond");
@@ -58,33 +58,31 @@ fn main() {
     // "    1", 4 white spaces and a "1".
     let number: f64 = 1.0;
     let width: usize = 5;
-    println!("{number:>width$}");
+    println!("Number = {number}, Width = {width}, Number:>Width = {number:>width$}");
     /*Print Test*/
 
 
     /*Debug Test*/
     let un_printable = debug::UnPrintable(3);
     let reference = &un_printable;
-    println!("Now {:?} will print the Unprintable struct value!", 3*reference.0);
+    println!("Now will print the Unprintable struct value = {:?}", 3*reference.0);
 
     let printable = debug::DebugPrintable(7);
-    println!("Now {:?} will print the DebugPrintable struct value!", printable.0);
+    println!("Now will print the DebugPrintable struct value = {:?}", printable.0);
 
     // Printing with `{:?}` is similar to with `{}`.
-    println!("{:?} months in a year.", 12);
+    println!("Months in a year = {:?}", 12);
     println!("{1:?} {0:?} is the {actor:?} name.",
-             "Slater",
-             "Christian",
-             actor="actor's");
+             "Slater", "Christian", actor="actor's");
 
     // `Structure` is printable!
     let structure = debug::Structure(3);
-    println!("Now {:?} will print the Structure struct value!", structure.0);
+    println!("Now will print the Structure struct value = {:?}", structure.0);
 
     // The problem with `derive` is there is no control over how
     // the results look. What if I want this to just show a `7`?
     let deep =debug::Deep(debug::Structure(7));
-    println!("Now {:?} will print the Deep struct value!", deep.0.0);
+    println!("Now will print the Deep struct value = {:?}", deep.0.0);
 
     let name = "Pratss";
     let age = 26;
@@ -130,7 +128,7 @@ fn main() {
         display::Structure(7),
         display::Structure(13),
     ] {
-        println!("{}", structure);
+        println!("{:?}", structure);
     }
     for city in [
         formatting::City { name: "Dublin", lat: 53.347778, lon: -6.259722 },

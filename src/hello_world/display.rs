@@ -3,6 +3,7 @@ use std::fmt;
 
 // Define a structure for which `fmt::Display` will be implemented. This is
 // a tuple struct named `Structure` that contains an `i32`.
+#[derive(Debug)]
 pub struct Structure(pub i32);
 
 // To use the `{}` marker, the trait `fmt::Display` must be implemented
