@@ -70,3 +70,47 @@ impl fmt::Display for List {
         write!(f, "]")
     }
 }
+
+fn main() {
+
+    /*Display Test*/
+    let minmax = MinMax(0, 14);
+
+    println!("Compare structures:");
+    println!("Display: {}", minmax);
+    println!("Debug: {:?}", minmax);
+
+    let big_range =   MinMax(-300, 300);
+    let small_range = MinMax(-3, 3);
+
+    println!("The big range is {big} and the small is {small}",
+             small = small_range,
+             big = big_range);
+
+    let point = Point2D { x: 3.3, y: 7.2 };
+
+    println!("Compare points:");
+    println!("Display: {}", point);
+    println!("Debug: {:?}", point);
+
+    // The following line would not compile: both `Debug` and `Display`
+    // were implemented, but `{:b}` requires `fmt::Binary` to be
+    // implemented, which it hasn't been for `Point2D`.
+    // println!("What does Point2D look like in binary: {:b}?", point);
+
+    let v = List(vec![1, 2, 3]);
+    println!("{}", v);
+
+    for structure in [
+        Structure(3),
+        Structure(7),
+        Structure(13),
+    ] {
+        println!("{:?}", structure);
+    }
+    /*Display Test*/
+}
+
+pub fn display_print() {
+    main();
+}

@@ -59,24 +59,49 @@ impl fmt::Display for ArrayType{
         writeln!(f, "Vec<i32> : {:?}", self.array_i32_flex)?;
         writeln!(f, "Vec<String> : {:?}\n", self.array_string_flex)?;
         
-        writeln!(f, "=== Array Element Access  ===")?;
-        writeln!(f, "array: {:?}", a)?;
-        println!("Please enter an array index.");
-
         let mut index = String::new();
+        let element: i32;
+        loop {
+            writeln!(f, "=== Array Element Access  ===")?;
+            writeln!(f, "array: {:?}", a)?;
 
-        io::stdin()
-            .read_line(&mut index)
-            .expect("Failed to read line");
+            println!("Please enter an array index.");
 
-        let index: usize = index
-            .trim()
-            .parse()
-            .expect("Index entered was not a number");
+            index.clear();
 
-        let element = a[index];
+            io::stdin()
+                .read_line(&mut index)
+                .expect("Failed to read line");
 
-        writeln!(f,"The value of the element at index {:?} is {:?}:", index, element)
+            let index_input: usize = match index.trim().parse() {
+                Ok(num) => num,
+                Err(_) => {
+                    println!("Invalid input! Please enter a number.");
+                    continue;
+                }
+            };
+
+            if index_input >= a.len() {
+                println!("Index out of bounds! Please try again.");
+                continue;
+            }
+
+            element = a[index_input];
+            index = index_input.to_string();
+            break;
+        }
+        writeln!(f,"The value of the element at index {} is {:?}:", index, element) 
     }
 }
 
+pub fn compound_types(){
+    println!("=========== Compound Types Example ===========");
+    // Array signature consists of Type T and length as [T; length].
+    let my_array: [i32; 5] = [1, 2, 3, 4, 5];
+    println!("The value of my_array is: {:?}", my_array);
+
+    // Tuple is a collection of values of different types
+    // and is constructed using parentheses ().
+    let my_tuple = (5u32, 1u8, true, -5.04f32);
+    println!("The value of my_tuple is: {:?}", my_tuple);
+}

@@ -184,3 +184,40 @@ impl fmt::Display for CharacterType {
     }
     
 }
+
+pub fn scalar_types(){
+    println!("=========== Scalar Types Example ===========");
+    //Variables can be type annotated
+    let logical: bool = true;
+    println!("The value of logical is: {}", logical);
+
+    let a_float: f64 = 1.0; // Regular annotation
+    let an_integer   = 5i32; // Suffix annotation
+    println!("The value of a_float is: {}", a_float);
+    println!("The value of an_integer is: {}", an_integer);
+
+    // Or a default type can be used
+    let default_foat = 3.0; // `f64` is the default type
+    let default_integer = 7; // `i32` is the default type
+    println!("The value of default_foat is: {}", default_foat);
+    println!("The value of default_integer is: {}", default_integer);
+
+    // A type can also be inferred from context
+    let mut inferred_type = 12; // Type i64 is inferred from another line
+    println!("The value of inferred_type is: {}", inferred_type);
+    inferred_type = 4294967296i64; // Change the value of the variable (because it is mutable)
+    println!("The value of inferred_type after change is: {}", inferred_type);
+
+    // A mutable variable's value can be changed.
+    let mut mutable = 12; // Mutable `i32`
+    println!("The value of mutable is: {}", mutable);
+    mutable = 21; // Ok, mutable was changed to 21
+    println!("The value of mutable after change is: {}", mutable);
+
+    // Error! The type of a variable can't be changed.
+    // mutable = true;
+
+    // Variables can be overwritten with shadowing.
+    let mutable = true;
+    println!("The value of mutable (shadowed) is: {}", mutable);
+}

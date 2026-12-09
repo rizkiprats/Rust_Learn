@@ -4,9 +4,8 @@ use inquire::{InquireError, Select};
 use strum::{Display, EnumIter, IntoEnumIterator};
 use std::fmt;
 
-// call hello world script as a module
-#[path = "hello_world/hello_world.rs"]
-mod hello_world_module;
+// call hello world lib
+use hello_world;
 // call hello cargo lib
 use hello_cargo;
 //call guessing game lib
@@ -19,11 +18,11 @@ use data_types;
 // create enum for selection menu
 #[derive(Debug, Clone, Copy, Display, EnumIter)]
 enum Selection {
-    #[strum(serialize = "Hello World Scipt")]
-    HelloWorldScript,
+    #[strum(serialize = "Hello World")]
+    HelloWorld,
 
-    #[strum(serialize = "Hello Cargo Lib")]
-    HelloCargoLib,
+    #[strum(serialize = "Hello Cargo")]
+    HelloCargo,
 
     #[strum(serialize = "Guessing Game")]
     GuessingGame,
@@ -134,24 +133,24 @@ fn main(){
 
         //create a interactive selection menu
         match show_select_validation::<Selection>("Select you want to run (move up & down or type a number):") {
-            Ok(Selection::HelloWorldScript) => {
+            Ok(Selection::HelloWorld) => {
                 println!("Running Hello World...");
-                hello_world_module::hello_world();
+                hello_world::hello_world();
 
-                // call after selection helper
-                if !offer_after_selection() {
-                    println!("See you next time!");
-                    break;
-                };
+                // // call after selection helper
+                // if !offer_after_selection() {
+                //     println!("See you next time!");
+                //     break;
+                // };
             }
-            Ok(Selection::HelloCargoLib) => {
-                println!("Running Hello Cargo Lib Test...");
+            Ok(Selection::HelloCargo) => {
+                println!("Running Hello Cargo Test...");
                 hello_cargo::test();
 
                 // call after selection helper
                 if !offer_after_selection() {
                     println!("See you next time!");
-                    break;
+                    std::process::exit(0);
                 };
             }
             Ok(Selection::GuessingGame) => {
@@ -161,7 +160,7 @@ fn main(){
                 // call after selection helper
                 if !offer_after_selection() {
                     println!("See you next time!");
-                    break;
+                    std::process::exit(0);
                 };
             }
             Ok(Selection::VariablesDeclaration) => {
@@ -171,26 +170,26 @@ fn main(){
                 // call after selection helper
                 if !offer_after_selection() {
                     println!("See you next time!");
-                    break;
+                    std::process::exit(0);
                 };
             }
             Ok(Selection::DataTypes) => {
                 println!("Data Type Test...");
                 data_types::test();
 
-                // call after selection helper
-                if !offer_after_selection() {
-                    println!("See you next time!");
-                    break;
-                };
+                // // call after selection helper
+                // if !offer_after_selection() {
+                //     println!("See you next time!");
+                //     break;
+                // };
             }
             Ok(Selection::Exit) => {
                 println!("See you next time!");
-                break;
+                std::process::exit(0);
             }
             Err(err) => {
                 error_handler(err);
-                break;
+                std::process::exit(0);
             }
         }
     }
