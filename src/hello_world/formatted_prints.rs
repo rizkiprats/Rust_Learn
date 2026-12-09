@@ -1,5 +1,3 @@
-use core::str;
-
 #[path="debug.rs"]
 mod debug;
 
